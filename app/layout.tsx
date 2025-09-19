@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Inter } from 'next/font/google';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const inter = Inter({
+      subsets: ['latin'], // Specify the necessary subsets to reduce font file size
+      display: 'swap', // Optional: Control font loading behavior
+    });
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -23,10 +18,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+  <html lang="en" >
+      <body className={`${inter.className} antialiased h-screen bg-blue`}>
         {children}
       </body>
     </html>
